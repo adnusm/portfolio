@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>portfolio.adnusm.com</title>
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Font -->
+  <style>
+    @font-face {
+      font-family: 'CircularStd';
+      src: url('./fonts/CircularStd-Book.otf') format('opentype');
+      font-weight: 500;
+      font-style: italic;
+    }
+    body {
+      font-family: 'CircularStd', sans-serif;
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Section 1: Intro + Contact -->
+  <header class="max-w-4xl mx-auto px-6 py-24 text-center">
+    <h1 class="text-5xl font-bold mb-4">Hi, I'm Adeen</h1>
+    <p class="text-xl mb-8">
+      I’m a 17 year-old A-Level student and a aspiring Degree Apprentice with a passion for AI and software development. 
+      I have an ambition for developing projects and designing UX/UI self-taught and hope to grow as a degree apprentice in the tech industry.
+    </p>
+
+    <!-- Contact Box -->
+    <div class="bg-white/70 backdrop-blur-sm border border-gray-200 rounded-xl p-6 max-w-md mx-auto shadow-sm mb-10">
+      <h2 class="text-lg font-semibold mb-4 text-gray-800">Get in touch</h2>
+      <div class="flex flex-col space-y-3 text-gray-700">
+        <a href="mailto:hello@adnusm.com" class="flex items-center justify-center gap-2 hover:text-blue-600 transition">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          <span>hello@adnusm.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/adnusm" target="_blank" class="flex items-center justify-center gap-2 hover:text-blue-600 transition">
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+          <span>linkedin.com/in/adnusm</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-4">
+      <a href="#projects" class="px-6 py-3 bg-black text-white rounded hover:bg-gray-800 transition">
+        View projects
+      </a>
+    </div>
+  </header>
+
+  <!-- Section 2: Projects -->
+  <section id="projects" class="max-w-4xl mx-auto px-6 py-24">
+    <h2 class="text-4xl font-semibold mb-12 text-center">Projects</h2>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Image -->
+      <img src="./assets/mindmap.png" alt="AI Mind Map Project" class="rounded-lg shadow-lg">
+
+      <!-- Project Details -->
+      <div>
+        <h3 class="text-2xl font-bold mb-4">Nodemaps - A Full Stack AI mindmap generator</h3>
+        <p class="mb-4">
+          Converts unstructured study notes into interactive mind maps for improved revision productivity using AI.
+        </p>
+        <ul class="list-disc list-inside space-y-2 text-gray-700">
+          <li>Fully interactive with support of multiple different file types (TXT, PDF and DOCX)</li>
+          <li>Designed with professional-grade beautiful modern UX and UI</li>
+          <li>Implemented text-to-map conversion logic using AI prompt engineering</li>
+          <li>Built using React, JavaScript, D3.js, and Tailwind CSS</li>
+          <li>Powered by OpenAI's gpt-4o-mini</li>
+        </ul>
+        <div class="mt-6 flex gap-4">
+          <a href="#how-it-works" class="px-6 py-3 bg-black text-white rounded hover:bg-gray-800 transition">
+            How it works
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: How It Works (Template) -->
+  <section id="how-it-works" class="max-w-4xl mx-auto px-6 py-24">
+    <h2 class="text-4xl font-semibold mb-8 text-center">How It Works</h2>
+    
+    <div class="space-y-8 text-gray-700">
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">1. Data Input</h3>
+        <p class="text-lg">
+          Here on the main page, Users can upload notes in PDF, DOCX, or TXT formats. The system automatically preprocesses and structures the content for AI analysis, with built-in page limit logic to create soft usage caps, ensuring efficient performance and preventing abuse.
+        </p>
+        <img src="./assets/import.png" alt="AI Mind Map Project" class="rounded-lg shadow-lg">
+      </div>
+      
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">2. AI Processing</h3>
+        <p class="text-lg mb-4">
+          At the core of Nodemaps is an AI prompt system I built to turn messy text into clean, structured mind map data. I experimented with different prompts and formats until it produced consistent JSON results and clear topic hierarchies. Through this, I learned how to manage AI output reliability and build systems that handle real-world limits, which really helped me develop my problem-solving and practical coding skills. 
+        <p class="text-lg mb-4">
+          Here is the prompt used below:
+        </p>
+
+        <!-- ChatGPT-style Code Box -->
+        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+          <!-- Top Bar -->
+          <div class="flex justify-between items-center px-4 py-2 bg-gray-100 border-b border-gray-200 text-sm text-gray-600 font-mono">
+            <span>JavaScript</span>
+            <button 
+              onclick="navigator.clipboard.writeText(document.getElementById('promptCode').innerText); 
+                      this.innerText='Copied!'; 
+                      setTimeout(()=>this.innerText='Copy',1500);" 
+              class="text-gray-600 hover:text-gray-800 transition"
+            >
+              Copy
+            </button>
+          </div>
+
+          <!-- Code -->
+          <pre class="p-4 overflow-x-auto text-sm leading-relaxed bg-white text-gray-800"><code id="promptCode"><span class="text-purple-600">const</span> <span class="text-blue-600">prompt</span> <span class="text-gray-800">=</span> <span class="text-gray-600">`Analyze the following text and create a hierarchical mindmap structure with ONE main topic, 3-5 subtopics, and DETAILED notes under each subtopic.
+
+      Return ONLY valid JSON with this exact structure (no markdown, no code blocks, just JSON):
+      {
+        "name": "Main Topic (short title)",
+        "children": [
+          {
+            "name": "Subtopic 1",
+            "children": [
+              {"name": "Detailed explanation with comprehensive information about this point, including context, examples, and key insights that provide a thorough understanding of the concept"},
+              {"name": "Another detailed note with extensive information, background context, practical examples, and important considerations for this aspect"}
+            ]
+          },
+          {
+            "name": "Subtopic 2",
+            "children": [
+              {"name": "Comprehensive detailed explanation covering multiple aspects, providing in-depth analysis, relevant examples, and practical applications of this concept"}
+            ]
+          }
+        ]
+      }
+
+      Make sure:
+      - Main topic is a SHORT title (2-5 words)
+      - Subtopics are concise (3-6 words)
+      - Details are COMPREHENSIVE and DETAILED (20-50 words each with full explanations, context, and examples)
+      - Each detail node should contain rich information that can be expanded
+
+      Text to analyze:
+      \${cleanText}`</span></code></pre>
+        </div>
+
+        <p class="text-lg mb-4">
+          This process produces valid data that powers the mind map.
+        </p>
+      </div>
+
+
+      
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">3. Visualization</h3>
+        <p class="text-lg">
+          The JSON data is then used to generate the mind map, which is displayed on an interactive canvas that feels smooth and responsive. Each node can be dragged, rearranged, and zoomed into, creating a natural flow for exploring ideas. The layout automatically arranges itself for balance, while built-in controls like undo, redo, and search make navigation simple and efficient.
+        </p>
+        <p class="text-lg mt-4">
+          I designed the interface with a clean dark theme and subtle dotted connectors that animate between nodes, giving the map a living, dynamic feel. The map can also be exported as JSON, making it easy to save or reuse the structured data elsewhere.
+        </p>
+        <p class="text-lg mt-4">
+          Below is a visualisation of a mindmap based on a topic from one of my A-levels:
+        </p>
+        <img src="./assets/visualisation.gif" alt="AI Mind Map Visualization" class="rounded-lg shadow-lg mt-6">
+      </div>
+
+      
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">4. Skills & Learning</h3>
+        <p class="text-lg">
+          Through building Nodemaps, I developed a strong understanding of how software and design come together to create useful digital tools. 
+          I learnt how to write clean, modular code and work with React components to handle data and state effectively. 
+          Designing the user interface taught me how small UI and UX choices can make systems feel simple and intuitive.
+        </p>
+        <p class="text-lg mt-3">
+          I also built problem-solving habits that software engineers use every day, thinking through edge cases, testing limits, 
+          and improving the app’s performance and usability over time. These experiences have really motivated me to grow into 
+          a software engineer and UX-focused degree apprentice.
+        </p>
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-12 text-gray-500">
+    © 2025 adnusm.com — Built with HTML & Tailwind
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
